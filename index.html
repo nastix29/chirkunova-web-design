@@ -427,17 +427,21 @@
 
   <script>
     const myForm = document.querySelector("#signalForm");
+    const status = document.querySelector("#formStatus");
 
-    myForm.addEventListener("submit", function (event) {
+    myForm.addEventListener("submit", async (event) => {
       event.preventDefault();
       if (!myForm.checkValidity()) return;
 
       myForm.district_name.value = myForm.district.selectedOptions[0].text;
       myForm.time.value = new Date().toLocaleString("ru-RU");
 
-      emailjs.sendForm("service_bld9sm6", "template_m7g44wl", myForm)
-        .then(() => document.querySelector("#formStatus").textContent = "Письмо отправлено!")
-        .catch(() => document.querySelector("#formStatus").textContent = "Ошибка, письмо не отправлено");
+      try {
+        await emailjs.sendForm("service_bld9sm6", "template_m7g44wl", myForm);
+        status.textContent = "Письмо отправлено!";
+      } catch {
+        status.textContent = "Ошибка, письмо не отправлено";
+      }
     });
   </script>
 </body>
